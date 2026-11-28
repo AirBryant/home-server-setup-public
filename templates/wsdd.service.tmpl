@@ -1,0 +1,13 @@
+[Unit]
+Description=Web Services Dynamic Discovery (makes this server visible in Windows Network)
+After=network-online.target smbd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/bin/wsdd --shortlog --interface @LAN_IFACE@
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
