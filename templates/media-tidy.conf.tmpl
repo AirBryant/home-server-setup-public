@@ -1,0 +1,20 @@
+# media-tidy settings (installed by scripts/07-media-tidy.sh). Edit: sudo nano /etc/media-tidy.conf
+# Changes take effect on the next nightly run. Test any time: media-tidy --dry-run
+
+[paths]
+# The array must be mounted here, or the run stops without touching anything.
+require_mount = @MOUNT_POINT@
+media = @MOUNT_POINT@/media
+# Reports, undo logs and the holding folder. Under "shared" so you can see them from your PC.
+output = @MOUNT_POINT@/shared/media-tidy
+
+[settings]
+# A file must have been left alone this long before it's touched (protects copies in progress).
+settle_minutes = 60
+
+[tv-audio-language]
+# Show folder name (exactly as in media/tv) = three-letter language code (kor, jpn, eng, ...).
+# For NEW episodes of these shows, audio tracks with no language get this one, and if an
+# episode has several audio tracks, this language becomes the default.
+# Example:  Some Show (2006) = kor
+# 07-media-tidy.sh adds the shows listed in TV_DUB_LANGUAGES in config.env below this line.

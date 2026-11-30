@@ -22,6 +22,7 @@ Everything is scripted and safe to re-run. Every script reads its settings from 
 | `scripts/04-folders.sh` | Folder layout and permissions on the array |
 | `scripts/05-samba.sh` | Samba shares, wsdd, Avahi |
 | `scripts/06-firewall.sh` | ufw rules |
+| `scripts/07-media-tidy.sh` | Optional: nightly Plex cleanup of new media (`scripts/media-tidy.py`, settings in `/etc/media-tidy.conf`) |
 | `templates/` | `smb.conf` and the `wsdd.service` file the scripts install |
 | `docs/ubuntu-install.md` | Installing Ubuntu from scratch, before any of this |
 | `docs/history.md` | What went wrong in the first attempt and how it was diagnosed |
@@ -50,6 +51,7 @@ Everything is scripted and safe to re-run. Every script reads its settings from 
    sudo bash scripts/06-firewall.sh
    ```
 5. Finish the Plex libraries in the browser (03-plex.sh prints the steps). Then test the shares from Windows and the Mac.
+6. Optional: `sudo bash scripts/07-media-tidy.sh` for the nightly cleanup of new media. Run it after the media is copied back, so the restored library is marked as already tidy.
 
 ## Starting over on a machine in an unknown state
 
