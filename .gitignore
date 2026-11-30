@@ -1,3 +1,4 @@
 config.env
 audit-*.txt
 *.bak-*
+__pycache__/
